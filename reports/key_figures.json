@@ -1,0 +1,95 @@
+{
+ "gmv_2024": 8128052.38,
+ "gmv_2025": 10232868.260000002,
+ "gmv_yoy": 0.2589569778338463,
+ "orders_2025": 40262,
+ "ord_yoy": 0.2525120547519055,
+ "trend_year": 0.26011546705719035,
+ "gmv_raw": 22240743.9,
+ "gmv_clean": 18360920.64,
+ "aov_clean": 253.57935890176364,
+ "novdec_share": 0.2643528940572044,
+ "repeat_share": 0.26600590197587887,
+ "repeat_rev": 0.6844663144298627,
+ "ret_m1": 0.10349082780500972,
+ "ret_m12": 0.029859247985044957,
+ "bv_back": 0.17810512219618346,
+ "org_back": 0.2936550491510277,
+ "bv_gap_pp": -11.554992695484422,
+ "bv_share": 0.3459391839876828,
+ "top_decile": 0.4633558445574763,
+ "top3_cat": 0.6241731438582157,
+ "top10_sellers": 0.24169754158906923,
+ "top1_seller": 0.05348754723445066,
+ "bad_seller": "S1121",
+ "bad_seller_base": 0.7328918322295805,
+ "bad_seller_recent": 0.0012531328320802004,
+ "bad_seller_share": 0.03786274030755791,
+ "delivery_days": 5.135570459311356,
+ "on_time": 0.7054775707284634,
+ "max_extra_days": 7,
+ "max_extra_region": "Gaspésie–Îles-de-la-Madeleine",
+ "laurier_days": 5.382988795724456,
+ "seller_days": 5.0465891458953935,
+ "laurier_adj_days": -0.6327831441690499,
+ "regions_faster": 14,
+ "n_regions": 14,
+ "remote_laurier": 0.33070995245122153,
+ "remote_seller": 0.029856906989543203,
+ "weekend_days": 1.1922528301656579,
+ "q4_days": 1.1307562437878493,
+ "cancel_rate": 0.03457333333333333,
+ "lost_gmv": 694009.5900000001,
+ "slow_rr": 6.589080248366017,
+ "lost_excess": 207730.1799980316,
+ "p4_naive": 2.241629484982676,
+ "p4_threshold": 150.0,
+ "p4_gap": 4.4728687520847075,
+ "late_score": 2.1732426939519236,
+ "ontime_score": 4.203200234879624,
+ "low_late": 0.6638166654986334,
+ "low_ontime": 0.10563711098062244,
+ "worst_cat": "Meubles",
+ "worst_cat_score": 3.047061951608615,
+ "worst_cat_ontime": 3.4799848942598186,
+ "defect_types": 18,
+ "sql_ok": true,
+ "recs": [
+  [
+   1,
+   "Quote region-specific delivery promises (today 5 or 7 days, not tied to real delivery time)",
+   "Q12, Q13"
+  ],
+  [
+   2,
+   "Escalate or suspend seller S1121; add an automatic seller on-time alert",
+   "Q11"
+  ],
+  [
+   3,
+   "Replace the blanket BIENVENUE10 offer by an A/B-tested alternative (e.g. discount on the 2nd order)",
+   "Q7"
+  ],
+  [
+   4,
+   "A/B-test Paiement en 4 (random eligible customers) before promoting it",
+   "Q17, Q18"
+  ],
+  [
+   5,
+   "Add validation at source (no 99 999 prices, qty 0, delivery before shipping, duplicate keys)",
+   "Audit"
+  ],
+  [
+   6,
+   "Approve orders in under 24 hours (automate stock / fraud checks)",
+   "Q16"
+  ]
+ ],
+ "wish": [
+  "Unit cost and gross margin per product / seller",
+  "Marketing channel and acquisition cost per customer",
+  "Carrier and warehouse scan events (handed to carrier, out for delivery)",
+  "Reason codes for slow approval and for cancellation (fraud, stock, payment)"
+ ]
+}

@@ -1,0 +1,8 @@
+kpi,naive_raw,cleaned,change_%
+Orders (non-canceled),75300.0,72407.0,-3.842
+GMV ($),22240743.9,18360920.64,-17.445
+AOV ($),295.362,253.579,-14.146
+Mean delivery time (days),5.131,5.136,0.094
+Min delivery time (days),-1.619,0.915,-156.503
+On-time rate,0.706,0.705,-0.037
+Mean review score,3.601,3.604,0.071

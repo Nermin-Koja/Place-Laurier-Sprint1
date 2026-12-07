@@ -1,0 +1,3 @@
+Copy everything in this folder into your project root (the folder that contains data/raw and the starter src/data_access.py).
+Answer yes if asked to overwrite README.md and src/cleaning.py. Then follow README.md, section 'Reproduce from a fresh clone'.
+No raw data or customer-level rows are included in this bundle (Law 25).

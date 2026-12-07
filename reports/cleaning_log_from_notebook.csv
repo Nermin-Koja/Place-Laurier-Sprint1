@@ -1,0 +1,20 @@
+table,issue,rows,action,justification
+orders,exact duplicate rows,300,dropped,same order_id repeated verbatim; counting them would inflate orders and GMV
+order_items,exact duplicate rows,499,dropped,verbatim repeats of a line; would double-count revenue
+order_items,line duplicated with a placeholder price next to the real price,1,placeholder copy dropped,"the real-price twin exists, so the line is kept once with its real price"
+order_items,unit_price = 99999 placeholder,24,replaced by list_price × 0.975,99 999 $ is impossible (max list price 4 387 $); realised prices run at the median ratio to list price
+order_items,quantity = 0,40,set to 1,payments show the customer was charged ≈ one unit at list price for these lines (checked: median gap ≈ 1.0× list); dropping them would lose real revenue and leave orders with no value
+order_items,negative freight_value,30,sign removed (abs),freight cannot be negative; payments reconcile with |freight|
+orders,timestamps carry nanosecond noise,75000,rounded to the second,false precision from the export; no analytical meaning
+orders,delivered_ts earlier than shipped_ts (impossible),50,delivered_ts set to NULL,"cannot be true; order kept, excluded from delivery-time/on-time metrics"
+orders,delivered status but no usable delivered_ts,50,kept; excluded from delivery metrics,consequence of the previous fix
+orders,approved_ts missing,175,kept (all are status 'processing'),"legitimately not yet approved; not a defect, verified by status"
+products,category spelling variants,125,normalised to canonical label,same category split in several labels would understate it
+customers,city spelling variants (Montréal / montreal / MONTREAL / trailing space),1380,normalised,city counts would be split
+customers,postal_fsa missing,800,kept as NULL,region is still known; FSA not used
+orders/items/payments/reviews,"orphan keys (order, customer, product, seller)",0,none found,checked every foreign key
+payments,orders with no payment record,150,kept; flagged has_payment=False,"finance to reconcile; order value comes from items, not payments"
+reviews,reviews on canceled orders,60,excluded from satisfaction analysis,a canceled order was never delivered; the review cannot be about delivery
+customers,first order is before signup_date,17046,signup_date NOT used; cohorts built from first order date,signup_date contradicts order history for about half of customers
+sellers,seller sells before seller_since,433,seller_since NOT used; seller tenure unavailable,date contradicts the first sale
+orders,approval delay outliers (> 7 days),24,"kept, flagged in analysis",extreme but possible; relevant to cancellations (Q16)
